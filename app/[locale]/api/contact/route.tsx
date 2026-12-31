@@ -6,7 +6,14 @@ export const POST = async (request:any) => {
 
     
     const listId = '8e736064df'; 
-    const apiKey = '0fcbb0fac896deda48af3b4431de90ea-us8'; 
+    const apiKey = process.env.MAILCHIMP_API_KEY;
+    if (!apiKey) {
+      console.error('MAILCHIMP_API_KEY is not set');
+      return new Response(JSON.stringify({ success: false, error: 'Failed to subscribe' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    } 
 
     const apiUrl = `https://us8.api.mailchimp.com/3.0/lists/8e736064df/members`;
    
